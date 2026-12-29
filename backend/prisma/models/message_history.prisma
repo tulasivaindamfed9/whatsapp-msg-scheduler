@@ -1,0 +1,94 @@
+// Possible outcomes of an individual message delivery.
+enum MessageStatus {
+  PENDING
+  PROCESSING
+  ACCEPTED
+  SENT
+  DELIVERED
+  READ
+  FAILED
+  SKIPPED
+}
+
+model MessageHistory {
+  // Unique ID for every delivery record.
+  id String @id @default(uuid()) @db.Uuid
+
+  // User who owns this history record.
+  userId String @map("user_id") @db.Uuid
+
+  // Schedule that triggered this delivery.
+  // Nullable so history remains available if the schedule is deleted.
+  scheduleId String? @map("schedule_id") @db.Uuid
+
+  // Recipient associated with this delivery.
+  // Nullable so history remains available if the recipient is deleted.
+  recipientId String? @map("recipient_id") @db.Uuid
+
+  // Snapshot of the message at the time of sending.
+  message String @db.Text
+
+  // Snapshot of recipient details.
+  // These preserve the delivery information even if the recipient is deleted.
+  recipientName String @map("recipient_name") @db.VarChar(100)
+
+  recipientPhone String @map("recipient_phone") @db.VarChar(20)
+
+  // When this message was originally scheduled to be sent.
+  scheduledFor DateTime @map("scheduled_for") @db.Timestamptz(3)
+
+  // Current delivery status.
+  status MessageStatus @default(PENDING)
+
+  // Actual time the message was successfully sent.
+  sentAt DateTime? @map("sent_at") @db.Timestamptz(3)
+
+  // Error details if the delivery fails.
+  errorMessage String? @map("error_message") @db.Text
+
+  // When this history record was created.
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  // Connects history to its owner.
+  // Deleting the user also deletes their history.
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  // Preserve history if its schedule is deleted. so use SetNull to keep the history record even if the schedule is deleted.
+  schedule Schedule? @relation(fields: [scheduleId], references: [id], onDelete: SetNull)
+
+  // Preserve history if its recipient is deleted. so use SetNull to keep the history record even if the recipient is deleted.
+  recipient Recipient? @relation(fields: [recipientId], references: [id], onDelete: SetNull)
+
+  // Number of delivery attempts made so far.
+  attemptCount Int @default(0) @map("attempt_count")
+
+  // When the next retry is allowed.
+  nextAttemptAt DateTime? @map("next_attempt_at") @db.Timestamptz(3)
+
+  // When a worker claimed this message.
+  lockedAt DateTime? @map("locked_at") @db.Timestamptz(3)
+
+  // When the most recent delivery attempt started.
+  lastAttemptAt DateTime? @map("last_attempt_at") @db.Timestamptz(3)
+
+  // Meta's unique WhatsApp message ID (wamid).
+  // Used to match delivery-status webhook events.
+  providerMessageId String? @unique @map("provider_message_id") @db.VarChar(255)
+  
+
+  // Prevents creating duplicate history records for
+  // the same recipient and the same scheduled occurrence.
+  @@unique([scheduleId, recipientId, scheduledFor], name: "message_history_schedule_recipient_run_unique")
+  // Helps retrieve a user's history in chronological order.
+  @@index([userId, createdAt])
+  // Helps retrieve history for a particular schedule.
+  @@index([scheduleId, scheduledFor])
+  // Helps filter delivery records by status and scheduled time.
+  @@index([status, scheduledFor])
+  // Helps the worker find pending messages and retries.
+  @@index([status, nextAttemptAt])
+  // Helps recover messages left processing after a worker crash.
+  @@index([status, lockedAt])
+  // PostgreSQL table name.
+  @@map("message_history")
+}

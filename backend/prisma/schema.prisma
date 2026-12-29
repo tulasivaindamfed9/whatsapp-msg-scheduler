@@ -1,0 +1,12 @@
+generator client {
+  // Generates the Prisma Client for our TypeScript backend.
+  provider = "prisma-client"
+
+  // Stores generated client files outside the Prisma folder.
+  output = "../generated/prisma"
+}
+
+datasource db {
+  // Our application uses PostgreSQL.
+  provider = "postgresql"
+}

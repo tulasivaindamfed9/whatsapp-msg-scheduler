@@ -1,0 +1,52 @@
+model Schedule {
+  // Unique ID for every schedule.
+  id String @id @default(uuid()) @db.Uuid
+
+  // ID of the user who owns this schedule.
+  userId String @map("user_id") @db.Uuid
+
+  message String @db.Text
+
+  // Beginning of the daily sending window, in the user's local time.
+  windowStart DateTime @map("window_start") @db.Time(0)
+
+  // End of the daily sending window, in the user's local time.
+  windowEnd DateTime @map("window_end") @db.Time(0)
+
+  // Timezone saved when this schedule is created.
+  // Example: Asia/Kolkata
+  timeZone String @map("time_zone") @db.VarChar(64)
+
+  // Whether this schedule is currently enabled.
+  isActive Boolean @default(true) @map("is_active")
+
+  // Next actual date and time when this message should be sent.
+  nextRunAt DateTime? @map("next_run_at") @db.Timestamptz(3)
+
+  // Most recent date and time this schedule was processed.
+  lastRunAt DateTime? @map("last_run_at") @db.Timestamptz(3)
+
+  // Schedule creation timestamp.
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  // Connects this schedule to its owner.
+  // Deleting the user also deletes their schedules.
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  // One schedule can have multiple selected recipients.
+  scheduleRecipients ScheduleRecipient[]
+  //   One schedule can have multiple excluded dates.
+  excludedDates      ExcludedDate[]
+
+  // One schedule can generate multiple delivery history records.
+  messageHistory MessageHistory[]
+
+  // Helps find schedules belonging to a particular user.
+  @@index([userId])
+  // Helps the background worker find schedules that are due.
+  @@index([isActive, nextRunAt])
+  // PostgreSQL table name.
+  @@map("schedules")
+}

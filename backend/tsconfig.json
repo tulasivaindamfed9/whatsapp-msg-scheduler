@@ -1,0 +1,32 @@
+
+{
+  "compilerOptions": {
+    // Use modern JavaScript features.
+    "target": "ES2023",
+
+    // Use ES modules (import/export).
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+
+    // Enable strict TypeScript checking.
+    "strict": true,
+
+    // Helps TypeScript work with CommonJS-style packages.
+    "esModuleInterop": true,
+
+    // Skip checking declaration files inside dependencies.
+    "skipLibCheck": true,
+
+    // Ensure consistent file naming.
+    "forceConsistentCasingInFileNames": true,
+
+    // Include Node.js type definitions.
+    "types": ["node"],
+
+    // Check our code without generating JavaScript files.
+    "noEmit": true
+  },
+
+  //  "include": ["src/**/*"],
+  // "exclude": ["node_modules", "dist"]
+}

@@ -1,0 +1,31 @@
+// Stores registered user account information.
+model User {
+  // Unique identifier generated automatically.
+  id String @id @default(uuid()) @db.Uuid
+
+  name String @db.VarChar(100)
+
+  email String @unique @db.VarChar(255)
+
+  passwordHash String @map("password_hash") @db.VarChar(255)
+
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  // One user can have multiple recipients. It is the relation between user and his recipents
+  //    this will not create a new col. 
+  recipients Recipient[]
+
+  // One user can create multiple schedules.
+  schedules Schedule[]
+
+  // Each user can have one settings record. eg:theme,
+  userSettings UserSettings?
+
+  // One user can have multiple message history records.
+  messageHistory MessageHistory[]
+
+  // Maps the Prisma model to the PostgreSQL table named users.
+  @@map("users")
+}

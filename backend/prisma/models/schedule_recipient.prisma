@@ -1,0 +1,25 @@
+model ScheduleRecipient {
+  // ID of the schedule.
+  scheduleId String @map("schedule_id") @db.Uuid
+
+  // ID of the selected recipient.
+  recipientId String @map("recipient_id") @db.Uuid
+
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  // Connects this record to its schedule.
+  // If the schedule is deleted, this association is deleted too.
+  schedule Schedule @relation(fields: [scheduleId], references: [id], onDelete: Cascade)
+
+  // Connects this record to its recipient.
+  // If the recipient is deleted, this association is deleted too.
+  recipient Recipient @relation(fields: [recipientId], references: [id], onDelete: Cascade)
+
+  // Prevents the same recipient from being added twice
+  // to the same schedule.
+  @@id([scheduleId, recipientId])
+  // Helps find schedules associated with a particular recipient.
+  @@index([recipientId])
+  // Maps this model to the PostgreSQL table.
+  @@map("schedule_recipients")
+}

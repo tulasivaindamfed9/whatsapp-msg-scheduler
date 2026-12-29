@@ -1,0 +1,22 @@
+model ExcludedDate {
+  id String @id @default(uuid()) @db.Uuid
+
+  // Identifies the schedule for which this date is excluded.
+  scheduleId String @map("schedule_id") @db.Uuid
+
+  // The date on which the message should not be sent.
+  // PostgreSQL DATE stores only the date, without a time.
+  date DateTime @db.Date
+
+  // When this excluded date was added.
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  // Connects this excluded date to its schedule.
+  // If the schedule is deleted, its excluded dates are deleted too.
+  schedule Schedule @relation(fields: [scheduleId], references: [id], onDelete: Cascade)
+
+  //   This prevents users from accidentally excluding the same date twice for the same schedule.
+  @@unique([scheduleId, date], name: "schedule_excluded_date_unique")
+  // PostgreSQL table name.
+  @@map("excluded_dates")
+}

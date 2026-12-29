@@ -1,0 +1,44 @@
+model UserSettings {
+  // The user's ID is also the primary key of this table.
+  // This guarantees that one user can have only one settings record.
+  userId String @id @map("user_id") @db.Uuid
+
+  // User's selected country.
+  country String @default("India") @db.VarChar(100)
+
+  // ISO 3166-1 alpha-2 country code, for example IN.
+  countryCode String @default("IN") @map("country_code") @db.VarChar(2)
+
+  // User's selected state. It can be empty if not applicable.
+  state String? @db.VarChar(100)
+
+  // State subdivision code, for example AP for Andhra Pradesh.
+  stateCode String? @map("state_code") @db.VarChar(10)
+
+  // IANA timezone, for example Asia/Kolkata.
+  timeZone String @default("Asia/Kolkata") @map("time_zone") @db.VarChar(64)
+
+  // Default sending window for newly created schedules.
+  windowStart DateTime @map("window_start") @db.Time(0)
+
+  windowEnd DateTime @map("window_end") @db.Time(0)
+
+  // Whether the application should skip public holidays.
+  skipHolidays Boolean @default(true) @map("skip_holidays")
+
+  // User's preferred application theme.
+  theme String @default("light") @db.VarChar(10)
+
+  // Settings creation timestamp.
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  // Automatically updated when settings change.
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  // Connects settings to their owner.
+  // Deleting the user also deletes their settings.
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  // PostgreSQL table name.
+  @@map("user_settings")
+}

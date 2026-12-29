@@ -1,0 +1,138 @@
+/* =================================
+   Recipients Page
+================================= */
+
+.recipients-list {
+  display: flex;
+  flex-direction: column;
+
+  gap: 12px;
+}
+
+.recipient-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 22px;
+
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: var(--shadow-card);
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.recipient-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-hover);
+  border-color: var(--primary);
+}
+
+.recipient-info {
+  display: flex;
+  flex-direction: column;
+
+  gap: 4px;
+}
+
+.recipient-name {
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.recipient-number {
+  color: var(--text-secondary);
+  font-size: 15px;
+}
+
+.recipient-actions {
+  display: flex;
+  align-items: center;
+
+  gap: 8px;
+}
+
+/* =================================
+   Mobile
+================================= */
+
+@media (max-width: 767px) {
+  .recipient-card {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .recipient-actions {
+    width: 100%;
+  }
+}
+
+.recipient-enabled,
+.recipient-disabled {
+  width: fit-content;
+  margin-top: 6px;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.recipient-enabled {
+  background: var(--status-success-bg);
+  color: var(--status-success-text);
+}
+
+.recipient-disabled {
+  background: var(--surface-secondary);
+  color: var(--text-secondary);
+}
+
+.recipient-actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.danger-button {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--danger);
+}
+
+.danger-button:hover {
+  background: #fef2f2;
+}
+
+.recipient-form {
+  width: 100%;
+  max-width: 700px;
+  padding: 28px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+@media (max-width: 767px) {
+  .recipient-form {
+    padding: 20px;
+  }
+
+  .recipient-actions button {
+    flex: 1;
+  }
+
+  .danger-button {
+    flex: 0 0 40px !important;
+  }
+}

@@ -1,0 +1,160 @@
+.schedules-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.schedule-card {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.schedule-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-hover);
+  border-color: var(--primary);
+}
+
+.schedule-card-content {
+  min-width: 0;
+  flex: 1;
+}
+
+.schedule-card-title-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.schedule-card-title-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.schedule-card h2 {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.schedule-status {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 11px;
+  border-radius: 20px;
+  background: var(--status-success-bg);
+  color: var(--status-success-text);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.schedule-status-disabled {
+  background: var(--surface-secondary);
+  color: var(--text-secondary);
+}
+
+.schedule-status-disabled {
+  background: var(--surface-secondary);
+  color: var(--text-secondary);
+}
+
+.schedule-message {
+  margin: 0 0 18px;
+  color: var(--text-secondary);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.schedule-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+}
+
+.schedule-details span {
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.schedule-details strong {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.schedule-details span {
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.schedule-details strong {
+  color: var(--text);
+}
+
+.schedule-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.schedule-card-actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.danger-button {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--danger);
+}
+
+.danger-button:hover {
+  background: #fef2f2;
+}
+
+@media (max-width: 767px) {
+  .schedule-card {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .schedule-card-title-row {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .schedule-card-actions {
+    width: 100%;
+  }
+
+  .schedule-card-actions .secondary-button {
+    flex: 1;
+  }
+}
